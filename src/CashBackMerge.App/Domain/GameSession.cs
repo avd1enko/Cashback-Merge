@@ -1,24 +1,30 @@
+using CashBackMerge.App.Configuration;
+
 namespace CashBackMerge.App.Domain;
 
-public class GameSession
+public class  GameSession
 {
-    // public Board board { get; }
-    
-    public int MovesLimit { get; }
+    public Board Board { get; }
+    public int MovesLimit => Config.MovesLimit;
     public int MovesUsed { get; private set; }
+    public CampaignConfig Config { get;}
+    
 
-    public GameSession(int movesLimit)
+    public GameSession(Board board, CampaignConfig config)
     {
-        if (movesLimit <= 0)
+
+        if (config is null)
         {
-            throw new ArgumentException("Moves limit must be above zero", nameof(movesLimit));
+            throw new ArgumentNullException(nameof(config));
         }
-        // проверить сумму вероятностей
-        
 
-        MovesLimit = movesLimit;
+        if (board is null)
+        {
+            throw new ArgumentNullException(nameof(board));
+        }
+
+        Config = config;
         MovesUsed = 0;
+        Board = board;
     }
-
-
 }

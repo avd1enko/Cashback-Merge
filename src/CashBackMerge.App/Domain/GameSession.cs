@@ -8,9 +8,10 @@ public class  GameSession
     public int MovesLimit => Config.MovesLimit;
     public int MovesUsed { get; private set; }
     public CampaignConfig Config { get;}
-    
+    public int Seed { get; }
 
-    public GameSession(Board board, CampaignConfig config)
+
+    public GameSession(Board board, CampaignConfig config, int? seed = null)
     {
 
         if (config is null)

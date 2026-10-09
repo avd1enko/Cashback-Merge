@@ -2,7 +2,8 @@ namespace CashBackMerge.App.Domain;
 
 public class Board
 {
-    private readonly int?[ , ] _matrix = new int?[4, 4];
+    public const int SizeOfMatrix = 4;
+    private readonly int?[ , ] _matrix = new int?[SizeOfMatrix, SizeOfMatrix];
 
     public int? GetElement(int row, int column)
     {
@@ -34,5 +35,20 @@ public class Board
             throw new ArgumentOutOfRangeException(nameof(column));
         }
     }
-
+    
+    public List<(int Row, int Column)> GetAvailablePositions()
+    {
+        var result = new List<(int Row, int Column)>();
+        for (int row = 0; row < _matrix.GetLength(0); row++)
+        {
+            for (int col = 0; col < _matrix.GetLength(1); col++)
+            {
+                if (_matrix[row, col] is null)
+                {
+                    result.Add((row, col));
+                }
+            }
+        }
+        return result;
+    }
 }

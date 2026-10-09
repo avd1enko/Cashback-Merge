@@ -3,7 +3,7 @@ namespace CashBackMerge.App.Configuration;
 public class CampaignConfig
 {
     public int MovesLimit { get; }
-    
+
     public IReadOnlyList<SpawnRule> SpawnRules { get; }
 
     public CampaignConfig(int movesLimit, IReadOnlyList<SpawnRule> spawnRules)
@@ -30,7 +30,7 @@ public class CampaignConfig
 
         SpawnRules = spawnRules.ToList().AsReadOnly();
         MovesLimit = movesLimit;
-        
+
     }
-    
+
 }

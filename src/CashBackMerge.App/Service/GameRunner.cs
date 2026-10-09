@@ -22,7 +22,7 @@ public class GameRunner
             int col = cords.Item2;
             board.SetElement(row, col, 1);
         }
-        
+
         return new GameSession(board, config);
     }
 

@@ -14,7 +14,7 @@ public static class BoardDisplay
                 var element = board.GetElement(row, col);
                 if (element != null)
                 {
-                    str += $"[{element.ToString(), 2}] ";
+                    str += $"[{element.ToString(),2}] ";
                 }
                 else
                 {

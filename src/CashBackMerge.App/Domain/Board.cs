@@ -15,6 +15,10 @@ public class Board : IReadOnlyBoard
 
     public void SetElement(int row, int column, int element)
     {
+        if (element <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(element));
+        }
         ValidatePosition(row, column);
         if (_matrix[row, column] == null)
         {

@@ -5,7 +5,8 @@ namespace CashBackMerge.App.Domain;
 
 public class GameSession
 {
-    public Board Board { get; }
+    private Board _board;
+    public IReadOnlyBoard Board => _board;
     private readonly ApplyMove _applyMove;
     public int MovesLimit => Config.MovesLimit;
     public int MovesUsed { get; private set; }
@@ -30,7 +31,7 @@ public class GameSession
 
         Config = config;
         MovesUsed = 0;
-        Board = board;
+        _board = board;
         _applyMove = new ApplyMove(config, board);
         _elementSpawner = elementSpawner;
     }
@@ -44,7 +45,7 @@ public class GameSession
         if (moveApplied)
         {
             MovesUsed++;
-            _elementSpawner.Spawn(Board);
+            _elementSpawner.Spawn(_board);
             Score += score;
         }
         return moveApplied;

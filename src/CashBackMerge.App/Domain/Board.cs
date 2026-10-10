@@ -2,7 +2,7 @@ using CashBackMerge.App.GameLogic;
 
 namespace CashBackMerge.App.Domain;
 
-public class Board
+public class Board : IReadOnlyBoard
 {
     public const int SizeOfMatrix = 4;
     private readonly int?[,] _matrix = new int?[SizeOfMatrix, SizeOfMatrix];

@@ -14,24 +14,27 @@ public class ApplyMove
         Board = board;
     }
     
-    public bool MoveToDirection(MoveDirection move)
+    public (bool, int) MoveToDirection(MoveDirection move)
     {
         bool moveApplied = false;
+        int score = 0;
         switch (move)
         {
             case MoveDirection.Left:
-                moveApplied = Board.MoveHorizontal(MoveDirection.Left);
+                (moveApplied, score) = Board.MoveHorizontal(MoveDirection.Left);
                 break;
             case MoveDirection.Right:
-                moveApplied = Board.MoveHorizontal(MoveDirection.Right);
+                (moveApplied, score) = Board.MoveHorizontal(MoveDirection.Right);
                 break;
             case MoveDirection.Up:
-                moveApplied = Board.MoveVertical(MoveDirection.Up);
+                (moveApplied, score) = Board.MoveVertical(MoveDirection.Up);
                 break;
             case MoveDirection.Down:
-                moveApplied = Board.MoveVertical(MoveDirection.Down);
+                (moveApplied, score) = Board.MoveVertical(MoveDirection.Down);
                 break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(move));
         }
-        return moveApplied;
+        return (moveApplied, score);
     }
 }

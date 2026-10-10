@@ -54,9 +54,10 @@ public class Board
         return result;
     }
     
-    public bool MoveHorizontal(MoveDirection move)
+    public (bool changed, int score) MoveHorizontal(MoveDirection move)
     {
         bool changed = false;
+        int score = 0;
         
         for (int row = 0; row < SizeOfMatrix; row++)
         {
@@ -73,14 +74,16 @@ public class Board
             {
                 continue;
             }
-
+            int scoreDelta = 0;
             switch (move)
             {
                 case MoveDirection.Left:
-                    rowList= MergeLogic.MergeToStart(rowList, SizeOfMatrix);
+                    (rowList, scoreDelta) = MergeLogic.MergeToStart(rowList, SizeOfMatrix);
+                    score += scoreDelta;
                     break;
                 case MoveDirection.Right:
-                    rowList = MergeLogic.MergeToEnd(rowList,SizeOfMatrix);
+                    (rowList, scoreDelta) = MergeLogic.MergeToEnd(rowList,SizeOfMatrix);
+                    score += scoreDelta;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(move));
@@ -90,7 +93,7 @@ public class Board
                 changed = true;
             }
         }
-        return changed;
+        return (changed, score);
     }
 
     private bool ReplaceRow(List<int?> rowList, int rowIndex)
@@ -122,9 +125,10 @@ public class Board
     }
     
     
-    public bool MoveVertical(MoveDirection move)
+    public (bool changed, int score) MoveVertical(MoveDirection move)
     {
         bool changed = false;
+        int score = 0;
         for (int col = 0; col < SizeOfMatrix; col++)
         {
             var colList = new List<int?>();
@@ -141,13 +145,16 @@ public class Board
                 continue;
             }
 
+            int scoreDelta = 0;
             switch (move)
             {
                 case MoveDirection.Up:
-                    colList = MergeLogic.MergeToStart(colList, SizeOfMatrix);
+                    (colList, scoreDelta) = MergeLogic.MergeToStart(colList, SizeOfMatrix);
+                    score += scoreDelta;
                     break;
                 case MoveDirection.Down:
-                    colList = MergeLogic.MergeToEnd(colList,SizeOfMatrix);
+                    (colList, scoreDelta) = MergeLogic.MergeToEnd(colList,SizeOfMatrix);
+                    score += scoreDelta;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(move));
@@ -156,8 +163,9 @@ public class Board
             {
                 changed = true;
             }
+            
         }
-        return changed;
+        return (changed, score);
     }
     private bool ReplaceColumn(List<int?> colList, int colIndex)
     {

@@ -3,13 +3,15 @@ namespace CashBackMerge.App.GameLogic;
 
 public static class MergeLogic
 {
-    public static List<int?> MergeToStart(List<int?> rowList, int sizeOfMatrix)
+    public static (List<int?> rowList, int score) MergeToStart(List<int?> rowList, int sizeOfMatrix)
     {
+        int score = 0;
         for (int i = 0; i < rowList.Count-1; i++)
         {
             if (rowList[i] == rowList[i + 1])
             {
                 rowList[i] += rowList[i + 1];
+                score += rowList[i].Value;
                 rowList.RemoveAt(i+1);
             }
         }
@@ -17,16 +19,18 @@ public static class MergeLogic
         {
             rowList.Add(null);
         }
-        return rowList;
+        return (rowList, score);
     }
     
-    public static List<int?> MergeToEnd(List<int?> rowList, int sizeOfMatrix)
+    public static (List<int?> rowList, int score) MergeToEnd(List<int?> rowList, int sizeOfMatrix)
     {
+        int score = 0;
         for (int i = rowList.Count-1; i > 0; i--)
         {
             if (rowList[i - 1] == rowList[i])
             {
                 rowList[i] += rowList[i - 1];
+                score += rowList[i].Value;
                 rowList.RemoveAt(i - 1);
                 i--;
             }
@@ -35,7 +39,7 @@ public static class MergeLogic
         {
             rowList.Insert(0, null);
         }
-        return rowList;
+        return (rowList, score);
     }
     
 }

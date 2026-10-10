@@ -10,6 +10,8 @@ public class GameSession
     public int MovesLimit => Config.MovesLimit;
     public int MovesUsed { get; private set; }
     public CampaignConfig Config { get; }
+    public int Score { get; private set; }
+    public bool IsFinished => MovesUsed >= MovesLimit;
     private readonly ElementSpawner _elementSpawner;
 
 
@@ -34,15 +36,16 @@ public class GameSession
     }
     public bool RegisterMove(MoveDirection move)
     {
-        if (MovesUsed >= MovesLimit)
+        if (IsFinished)
         {
-            throw new InvalidOperationException("Move limit reached");
+            throw new InvalidOperationException("Game is finished");
         }
-        bool moveApplied = _applyMove.MoveToDirection(move);
+        (bool moveApplied, int score) = _applyMove.MoveToDirection(move);
         if (moveApplied)
         {
             MovesUsed++;
             _elementSpawner.Spawn(Board);
+            Score += score;
         }
         return moveApplied;
     }

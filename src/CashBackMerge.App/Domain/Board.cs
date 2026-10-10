@@ -1,3 +1,5 @@
+using CashBackMerge.App.GameLogic;
+
 namespace CashBackMerge.App.Domain;
 
 public class Board
@@ -50,5 +52,126 @@ public class Board
             }
         }
         return result;
+    }
+    
+    public bool MoveHorizontal(MoveDirection move)
+    {
+        bool changed = false;
+        
+        for (int row = 0; row < SizeOfMatrix; row++)
+        {
+            var rowList = new List<int?>();
+            for (int col = 0; col < SizeOfMatrix; col++)
+            {
+                var elem = GetElement(row, col);
+                if (elem != null)
+                {
+                    rowList.Add(elem.Value);
+                }
+            }
+            if (!rowList.Any())
+            {
+                continue;
+            }
+
+            switch (move)
+            {
+                case MoveDirection.Left:
+                    rowList= MergeLogic.MergeToStart(rowList, SizeOfMatrix);
+                    break;
+                case MoveDirection.Right:
+                    rowList = MergeLogic.MergeToEnd(rowList,SizeOfMatrix);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(move));
+            }
+            if (ReplaceRow(rowList, row))
+            {
+                changed = true;
+            }
+        }
+        return changed;
+    }
+
+    private bool ReplaceRow(List<int?> rowList, int rowIndex)
+    {
+        ValidateLine(rowList, rowIndex);
+        bool changed = false;
+        for (int i = 0; i < SizeOfMatrix; i++)
+        {
+            if (_matrix[rowIndex, i] != rowList[i])
+            {
+                changed = true;
+            }
+            _matrix[rowIndex, i] = rowList[i];
+        }
+        return changed;
+    }
+
+    private void ValidateLine(List<int?> lineList, int lineIndex)
+    {
+        if (lineList.Count != SizeOfMatrix)
+        {
+            throw new ArgumentOutOfRangeException(nameof(lineList));
+        }
+
+        if (lineIndex < 0 || lineIndex >= SizeOfMatrix)
+        {
+            throw new ArgumentOutOfRangeException(nameof(lineIndex));
+        }
+    }
+    
+    
+    public bool MoveVertical(MoveDirection move)
+    {
+        bool changed = false;
+        for (int col = 0; col < SizeOfMatrix; col++)
+        {
+            var colList = new List<int?>();
+            for (int row = 0; row < SizeOfMatrix; row++)
+            {
+                var elem = GetElement(row, col);
+                if (elem != null)
+                {
+                    colList.Add(elem.Value);
+                }
+            }
+            if (!colList.Any())
+            {
+                continue;
+            }
+
+            switch (move)
+            {
+                case MoveDirection.Up:
+                    colList = MergeLogic.MergeToStart(colList, SizeOfMatrix);
+                    break;
+                case MoveDirection.Down:
+                    colList = MergeLogic.MergeToEnd(colList,SizeOfMatrix);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(move));
+            }
+            if (ReplaceColumn(colList, col))
+            {
+                changed = true;
+            }
+        }
+        return changed;
+    }
+    private bool ReplaceColumn(List<int?> colList, int colIndex)
+    {
+        ValidateLine(colList, colIndex);
+        bool changed = false;
+        
+        for (int i = 0; i < SizeOfMatrix; i++)
+        {
+            if (_matrix[i, colIndex] != colList[i])
+            {
+                changed = true;
+            }
+            _matrix[i, colIndex] = colList[i];
+        }
+        return changed;
     }
 }

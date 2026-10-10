@@ -4,7 +4,7 @@ namespace CashBackMerge.App.UI;
 
 public static class BoardDisplay
 {
-    public static void Display(Board board)
+    public static void Display(IReadOnlyBoard board)
     {
         var str = "";
         for (int row = 0; row < Board.SizeOfMatrix; row++)

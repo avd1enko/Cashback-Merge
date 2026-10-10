@@ -14,7 +14,7 @@ public class MergeRulesTest
     {
         var board = new Board();
         var rowBefore = ParseRow(before);
-        
+
         for (int col = 0; col < Board.SizeOfMatrix; col++)
         {
             if (rowBefore[col] != null)
@@ -23,7 +23,7 @@ public class MergeRulesTest
             }
         }
         board.MoveHorizontal(MoveDirection.Left);
-        
+
         var expectedRow = ParseRow(expected);
         for (int col = 0; col < Board.SizeOfMatrix; col++)
         {
@@ -36,7 +36,7 @@ public class MergeRulesTest
     {
         var board = new Board();
         var rowBefore = new List<int?>([1, 1, 2, null]);
-        
+
         for (int col = 0; col < Board.SizeOfMatrix; col++)
         {
             if (rowBefore[col] != null)
@@ -45,7 +45,7 @@ public class MergeRulesTest
             }
         }
         board.MoveHorizontal(MoveDirection.Left);
-        
+
         var expectedRow = new List<int?>([2, 2, null, null]);
         for (int col = 0; col < Board.SizeOfMatrix; col++)
         {
@@ -91,7 +91,7 @@ public class MergeRulesTest
         Assert.Null(downBoard.GetElement(2, 0));
         Assert.Equal(2, downBoard.GetElement(3, 0));
     }
-    
+
     private static List<int?> ParseRow(string row)
     {
         var result = new List<int?>();

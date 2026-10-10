@@ -14,7 +14,7 @@ public class MoveEngineTest
         board.SetElement(0, 0, 1);
         var config = new CampaignConfig(
             10,
-            new List<SpawnRule> { new SpawnRule(1, 1m)});
+            new List<SpawnRule> { new SpawnRule(1, 1m) });
 
         var elementSpawner = new ElementSpawner(new Random(1));
         var session = new GameSession(board, config, elementSpawner);
@@ -29,7 +29,9 @@ public class MoveEngineTest
             for (int col = 0; col < Board.SizeOfMatrix; col++)
             {
                 if (row == 0 && col == 0)
+                {
                     continue;
+                }
 
                 Assert.Null(board.GetElement(row, col));
             }
@@ -44,14 +46,14 @@ public class MoveEngineTest
 
         var config = new CampaignConfig(
             10,
-            new List<SpawnRule> { new SpawnRule(1, 1m)});
+            new List<SpawnRule> { new SpawnRule(1, 1m) });
         var elementSpawner = new ElementSpawner(new Random(1));
         var session = new GameSession(board, config, elementSpawner);
         bool moveApplied = session.RegisterMove(MoveDirection.Left);
-        
+
         Assert.True(moveApplied);
         Assert.Equal(Board.SizeOfMatrix * Board.SizeOfMatrix - 2, board.GetAvailablePositions().Count);
-        
+
     }
 
     [Fact(DisplayName = "После N валидных ходов игра завершена")]
@@ -62,7 +64,7 @@ public class MoveEngineTest
 
         var config = new CampaignConfig(
             1,
-            new List<SpawnRule> { new SpawnRule(1, 1m)});
+            new List<SpawnRule> { new SpawnRule(1, 1m) });
         var elementSpawner = new ElementSpawner(new Random(1));
         var session = new GameSession(board, config, elementSpawner);
         bool moveApplied = session.RegisterMove(MoveDirection.Left);
@@ -114,7 +116,7 @@ public class MoveEngineTest
             new ElementSpawner(new Random(1)));
 
         mergeSession.RegisterMove(MoveDirection.Left);
-        
+
         Assert.Equal(2, mergeSession.Score);
 
 

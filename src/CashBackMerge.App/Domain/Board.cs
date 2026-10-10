@@ -53,12 +53,12 @@ public class Board
         }
         return result;
     }
-    
+
     public (bool changed, int score) MoveHorizontal(MoveDirection move)
     {
         bool changed = false;
         int score = 0;
-        
+
         for (int row = 0; row < SizeOfMatrix; row++)
         {
             var rowList = new List<int?>();
@@ -82,7 +82,7 @@ public class Board
                     score += scoreDelta;
                     break;
                 case MoveDirection.Right:
-                    (rowList, scoreDelta) = MergeLogic.MergeToEnd(rowList,SizeOfMatrix);
+                    (rowList, scoreDelta) = MergeLogic.MergeToEnd(rowList, SizeOfMatrix);
                     score += scoreDelta;
                     break;
                 default:
@@ -123,8 +123,8 @@ public class Board
             throw new ArgumentOutOfRangeException(nameof(lineIndex));
         }
     }
-    
-    
+
+
     public (bool changed, int score) MoveVertical(MoveDirection move)
     {
         bool changed = false;
@@ -153,7 +153,7 @@ public class Board
                     score += scoreDelta;
                     break;
                 case MoveDirection.Down:
-                    (colList, scoreDelta) = MergeLogic.MergeToEnd(colList,SizeOfMatrix);
+                    (colList, scoreDelta) = MergeLogic.MergeToEnd(colList, SizeOfMatrix);
                     score += scoreDelta;
                     break;
                 default:
@@ -163,7 +163,7 @@ public class Board
             {
                 changed = true;
             }
-            
+
         }
         return (changed, score);
     }
@@ -171,7 +171,7 @@ public class Board
     {
         ValidateLine(colList, colIndex);
         bool changed = false;
-        
+
         for (int i = 0; i < SizeOfMatrix; i++)
         {
             if (_matrix[i, colIndex] != colList[i])

@@ -13,7 +13,7 @@ public class ApplyMove
         Config = config;
         Board = board;
     }
-    
+
     public (bool, int) MoveToDirection(MoveDirection move)
     {
         bool moveApplied = false;

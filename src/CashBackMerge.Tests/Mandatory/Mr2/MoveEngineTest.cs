@@ -1,40 +1,132 @@
+using CashBackMerge.App.Configuration;
+using CashBackMerge.App.Domain;
+using CashBackMerge.App.GameLogic;
+
 namespace CashBackMerge.Tests.Mandatory.Mr2;
 
 /// <summary>Обязательные тесты: движок ходов — что считается ходом и что после него происходит.</summary>
 public class MoveEngineTest
 {
-    [Fact(DisplayName = "Невалидный ход не меняет поле, не тратит ход и не создаёт плитку",
-          Skip = "MR2: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "Невалидный ход не меняет поле, не тратит ход и не создаёт плитку")]
     public void InvalidMoveChangesNothing()
     {
-        Assert.Fail("Тест не реализован");
+        var board = new Board();
+        board.SetElement(0, 0, 1);
+        var config = new CampaignConfig(
+            10,
+            new List<SpawnRule> { new SpawnRule(1, 1m)});
+
+        var elementSpawner = new ElementSpawner(new Random(1));
+        var session = new GameSession(board, config, elementSpawner);
+
+        bool moveApplied = session.RegisterMove(MoveDirection.Left);
+        Assert.False(moveApplied);
+        Assert.Equal(0, session.MovesUsed);
+
+        Assert.Equal(1, board.GetElement(0, 0));
+        for (int row = 0; row < Board.SizeOfMatrix; row++)
+        {
+            for (int col = 0; col < Board.SizeOfMatrix; col++)
+            {
+                if (row == 0 && col == 0)
+                    continue;
+
+                Assert.Null(board.GetElement(row, col));
+            }
+        }
     }
 
-    [Fact(DisplayName = "После валидного хода появляется ровно одна новая плитка",
-          Skip = "MR2: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "После валидного хода появляется ровно одна новая плитка")]
     public void ValidMoveSpawnsExactlyOneTile()
     {
-        Assert.Fail("Тест не реализован");
+        var board = new Board();
+        board.SetElement(0, 1, 1);
+
+        var config = new CampaignConfig(
+            10,
+            new List<SpawnRule> { new SpawnRule(1, 1m)});
+        var elementSpawner = new ElementSpawner(new Random(1));
+        var session = new GameSession(board, config, elementSpawner);
+        bool moveApplied = session.RegisterMove(MoveDirection.Left);
+        
+        Assert.True(moveApplied);
+        Assert.Equal(Board.SizeOfMatrix * Board.SizeOfMatrix - 2, board.GetAvailablePositions().Count);
+        
     }
 
-    [Fact(DisplayName = "После N валидных ходов игра завершена",
-          Skip = "MR2: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "После N валидных ходов игра завершена")]
     public void GameEndsAfterMovesLimit()
     {
-        Assert.Fail("Тест не реализован");
+        var board = new Board();
+        board.SetElement(0, 1, 1);
+
+        var config = new CampaignConfig(
+            1,
+            new List<SpawnRule> { new SpawnRule(1, 1m)});
+        var elementSpawner = new ElementSpawner(new Random(1));
+        var session = new GameSession(board, config, elementSpawner);
+        bool moveApplied = session.RegisterMove(MoveDirection.Left);
+        Assert.True(moveApplied);
+        Assert.Equal(1, session.MovesUsed);
+        Assert.True(session.IsFinished);
     }
 
-    [Fact(DisplayName = "Достижение плитки 32% не заканчивает игру — доигрываем до лимита ходов",
-          Skip = "MR2: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "Достижение плитки 32% не заканчивает игру — доигрываем до лимита ходов")]
     public void ReachingMaxTileDoesNotEndGame()
     {
-        Assert.Fail("Тест не реализован");
+        var board = new Board();
+        board.SetElement(0, 0, 16);
+        board.SetElement(0, 1, 16);
+        var config = new CampaignConfig(
+            3,
+            new List<SpawnRule>
+            {
+                new SpawnRule(1, 1m)
+            });
+        var elementSpawner = new ElementSpawner(new Random(1));
+        var session = new GameSession(board, config, elementSpawner);
+
+        bool moveApplied = session.RegisterMove(MoveDirection.Left);
+
+        Assert.True(moveApplied);
+        Assert.Equal(32, board.GetElement(0, 0));
+        Assert.Equal(1, session.MovesUsed);
+        Assert.False(session.IsFinished);
     }
 
-    [Fact(DisplayName = "Score считается по правилам и растёт только при слияниях",
-          Skip = "MR2: реализуй тест и удали эту строку")]
+    [Fact(DisplayName = "Score считается по правилам и растёт только при слияниях")]
     public void ScoreIsCalculatedOnMerges()
     {
-        Assert.Fail("Тест не реализован");
+        var config = new CampaignConfig(
+            3,
+            new List<SpawnRule>
+            {
+                new SpawnRule(1, 1m)
+            });
+
+        var board = new Board();
+        board.SetElement(0, 0, 1);
+        board.SetElement(0, 1, 1);
+
+        var mergeSession = new GameSession(
+            board,
+            config,
+            new ElementSpawner(new Random(1)));
+
+        mergeSession.RegisterMove(MoveDirection.Left);
+        
+        Assert.Equal(2, mergeSession.Score);
+
+
+        var boardIn = new Board();
+        boardIn.SetElement(0, 1, 1);
+
+        var shiftSession = new GameSession(
+            boardIn,
+            config,
+            new ElementSpawner(new Random(1)));
+
+        shiftSession.RegisterMove(MoveDirection.Left);
+        Assert.Equal(0, shiftSession.Score);
     }
 }

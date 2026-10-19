@@ -9,5 +9,33 @@
       "cashback": "2",
       "probability": "0.15"
     }
-  ]
+  ],
+  "rewardRules": [
+    {
+      "maxTile": "1",
+      "cashback": "1"
+    },
+    {
+      "maxTile": "2",
+      "cashback": "2"
+    },
+    {
+      "maxTile": "4",
+      "cashback": "4"
+    },
+    {
+      "maxTile": "8",
+      "cashback": "8"
+    },
+    {
+      "maxTile": "16",
+      "cashback": "16"
+    },
+    {
+      "maxTile": "32",
+      "cashback": "32"
+    }
+  ],
+  "maxRewardCashback": "32",
+  "maxRewardAllowedRate": "0.20"
 }

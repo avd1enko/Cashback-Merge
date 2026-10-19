@@ -58,6 +58,21 @@ public class Board : IReadOnlyBoard
         return result;
     }
 
+    public int GetMaxElement()
+    {
+        int max = 0;
+        for (int row = 0; row < SizeOfMatrix; row++)
+        {
+            for (int col = 0; col < SizeOfMatrix; col++)
+            {
+                if (_matrix[row, col] != null && _matrix[row, col].Value > max)
+                {
+                    max = _matrix[row, col]!.Value;
+                }
+            }
+        }
+        return max;
+    }
     public (bool changed, int score) MoveHorizontal(MoveDirection move)
     {
         bool changed = false;

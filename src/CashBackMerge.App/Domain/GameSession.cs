@@ -1,4 +1,5 @@
 using CashBackMerge.App.Configuration;
+using CashBackMerge.App.Configuration.DTO;
 using CashBackMerge.App.GameLogic;
 
 namespace CashBackMerge.App.Domain;
@@ -12,6 +13,8 @@ public class GameSession
     public int MovesUsed { get; private set; }
     public CampaignConfig Config { get; }
     public int Score { get; private set; }
+    public int? MaxElement { get; private set; }
+    public int Reward { get; private set; }
     public bool IsFinished => MovesUsed >= MovesLimit;
     private readonly ElementSpawner _elementSpawner;
 
@@ -47,7 +50,30 @@ public class GameSession
             MovesUsed++;
             _elementSpawner.Spawn(_board);
             Score += score;
+            if (IsFinished)
+            {
+                int maxElement = _board.GetMaxElement();
+                MaxElement = maxElement;
+                Reward = GetReward(maxElement);
+            }
         }
         return moveApplied;
+    }
+
+    private int GetReward(int MaxElement)
+    {
+        RewardRule maxRule = Config.RewardRules.MaxBy(x => x.MaxValue)!;
+        if (MaxElement >= maxRule.MaxValue)
+        {
+            return maxRule.Cashback;
+        }
+        foreach (var rule in Config.RewardRules)
+        {
+            if (rule.MaxValue == MaxElement)
+            {
+                return rule.Cashback;
+            }
+        }
+        throw new InvalidOperationException("No reward for this value");
     }
 }

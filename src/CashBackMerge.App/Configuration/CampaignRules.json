@@ -1,5 +1,5 @@
 {
-  "movesLimit": 20,
+  "movesLimit": 3,
   "spawnRules": [
     {
       "cashback": "1",

@@ -1,6 +1,23 @@
 using CashBackMerge.App.Configuration;
+using CashBackMerge.App.Domain;
+using CashBackMerge.App.Service;
 using CashBackMerge.App.Simulation;
 using CashBackMerge.App.Simulation.Strategies;
+using CashBackMerge.App.UI;
+
+if (args.Length == 0)
+{
+    throw new InvalidOperationException("Give a command");
+}
+
+if (args[0] == "play")
+{
+    string playConfigPath = args[2];
+    int playSeed = int.Parse(args[4]);
+
+    RunPlayMode(playConfigPath, playSeed);
+    return;
+}
 
 var (configPath, compareConfigPath, players, strategyName, seed, outputPath) = ParseArguments(args);
 
@@ -136,4 +153,79 @@ static (string ConfigPath, string? CompareConfigPath, int Players, string Strate
         seed ?? throw new ArgumentException("--seed is required"),
         outputPath ?? throw new ArgumentException("--output is required")
     );
+}
+
+static void RunPlayMode(string playConfigPath, int playSeed)
+{
+
+    var moves = new List<MoveDirection>();
+    
+    var playLoader = new RulesLoader();
+    var playRules = playLoader.Load(playConfigPath);
+    var playConfig = new CampaignConfig(
+        playRules.MovesLimit,
+        playRules.SpawnRules,
+        playRules.RewardRules,
+        playRules.MaxRewardCashback,
+        playRules.MaxRewardAllowedRate);
+
+    var runner = new GameRunner(playSeed);
+    var session = runner.StartGame(playConfig);
+    Console.WriteLine("Ходите: up, down, left, right \n");
+
+    BoardDisplay.Display(session.Board);
+    while (!session.IsFinished)
+    {
+        var input = Console.ReadLine();
+
+        MoveDirection direction;
+
+        switch (input)
+        {
+            case "up":
+                direction = MoveDirection.Up;
+                break;
+            case "down":
+                direction = MoveDirection.Down;
+                break;
+            case "left":
+                direction = MoveDirection.Left;
+                break;
+            case "right":
+                direction = MoveDirection.Right;
+                break;
+            default:
+                continue;
+        }
+
+        bool moveApplied = session.RegisterMove(direction);
+        if (moveApplied)
+        {
+            moves.Add(direction);
+        }
+        BoardDisplay.Display(session.Board);
+        Console.WriteLine($"Осталось ходов: {session.MovesLimit - session.MovesUsed}");
+        Console.WriteLine($"Ваша текущая награда: {session.InterReward}");
+    }
+    Console.WriteLine($"Игра завершена!");
+    Console.WriteLine($"Ваша награда: {session.InterReward}");
+    Console.WriteLine("");
+    ReplayGame(playConfig, playSeed, moves);
+}
+
+static void ReplayGame(CampaignConfig config, int seed, List<MoveDirection> moves)
+{
+    var runner = new GameRunner(seed);
+    var session = runner.StartGame(config);
+
+    Console.WriteLine("Воспроизведение партии:");
+    BoardDisplay.Display(session.Board);
+    foreach (var move in moves)
+    {
+        session.RegisterMove(move);
+        BoardDisplay.Display(session.Board);
+    }
+
+    Console.WriteLine($"Счет: {session.Score}");
+    Console.WriteLine($"Награда: {session.Reward}");
 }

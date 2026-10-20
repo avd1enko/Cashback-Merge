@@ -4,8 +4,21 @@ namespace CashBackMerge.App.Domain;
 
 public class Board : IReadOnlyBoard
 {
-    public const int SizeOfMatrix = 4;
-    private readonly int?[,] _matrix = new int?[SizeOfMatrix, SizeOfMatrix];
+    public int SizeOfMatrix { get; }
+
+    private readonly int?[,] _matrix;
+
+    public Board(int size = 4)
+    {
+        if (size < 2)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(size), "Board size must be at least 2");
+        }
+
+        SizeOfMatrix = size;
+        _matrix = new int?[size, size];
+    }
 
     public int? GetElement(int row, int column)
     {
@@ -229,7 +242,7 @@ public class Board : IReadOnlyBoard
 
     public Board Clone()
     {
-        var copy = new Board();
+        var copy = new Board(SizeOfMatrix);
         for (int row = 0; row < SizeOfMatrix; row++)
         {
             for (int col = 0; col < SizeOfMatrix; col++)

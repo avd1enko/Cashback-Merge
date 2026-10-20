@@ -1,5 +1,6 @@
 {
-  "movesLimit": 3,
+  "movesLimit": 20,
+  "boardSize": 4,
   "spawnRules": [
     {
       "cashback": "1",

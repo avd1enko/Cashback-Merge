@@ -7,4 +7,5 @@ public sealed class CampaignRules
     public List<RewardRule> RewardRules { get; init; } = [];
     public int MaxRewardCashback { get; init; }
     public decimal MaxRewardAllowedRate { get; init; }
+    public int BoardSize { get; init; } = 4;
 }

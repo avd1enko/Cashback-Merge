@@ -1,0 +1,42 @@
+{
+  "movesLimit": 20,
+  "boardSize": 4,
+  "spawnRules": [
+    {
+      "cashback": "1",
+      "probability": "0.70"
+    },
+    {
+      "cashback": "2",
+      "probability": "0.30"
+    }
+  ],
+  "rewardRules": [
+    {
+      "MaxValue": "1",
+      "cashback": "1"
+    },
+    {
+      "MaxValue": "2",
+      "cashback": "2"
+    },
+    {
+      "MaxValue": "4",
+      "cashback": "4"
+    },
+    {
+      "MaxValue": "8",
+      "cashback": "8"
+    },
+    {
+      "MaxValue": "16",
+      "cashback": "16"
+    },
+    {
+      "MaxValue": "32",
+      "cashback": "32"
+    }
+  ],
+  "maxRewardCashback": "32",
+  "maxRewardAllowedRate": "0.20"
+}

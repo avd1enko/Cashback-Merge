@@ -28,7 +28,7 @@ public class RewardAndSimulationTest
             new(32, 32)
         };
 
-        var config = new CampaignConfig(1, spawnRules, rewardRules, 32, 0.20m);
+        var config = new CampaignConfig(1, spawnRules, rewardRules, 32, 0.20m, 4);
         var board = new Board();
         board.SetElement(0, 1, 16);
         var spawner = new ElementSpawner(new Random(1), config.SpawnRules);
@@ -88,7 +88,7 @@ public class RewardAndSimulationTest
                 new(32, 32)
             },
             32,
-            0.20m);
+            0.20m, 4);
 
         var results = new List<GameResult>
         {
@@ -124,7 +124,7 @@ public class RewardAndSimulationTest
                 new(32, 32)
             },
             32,
-            0.20m);
+            0.20m, 4);
 
         var results = new List<GameResult>
         {
@@ -158,7 +158,7 @@ public class RewardAndSimulationTest
                 new(32, 32)
             },
             32,
-            0.20m);
+            0.20m, 4);
 
         var okResults = new List<GameResult>
         {

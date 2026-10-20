@@ -17,7 +17,7 @@ public class GameRunner
 
     public GameSession StartGame(CampaignConfig config)
     {
-        var board = new Board();
+        var board = new Board(config.BoardSize);
         var elementSpawner = new ElementSpawner(_random, config.SpawnRules);
         for (int i = 0; i < 2; i++)
         {

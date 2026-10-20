@@ -12,10 +12,10 @@ public class MergeRulesTest
     [InlineData("2,2,4,4", "4,8,.,.")]
     public void RowShiftsLeftAndMerges(string before, string expected)
     {
-        var board = new Board();
+        var board = new Board(4);
         var rowBefore = ParseRow(before);
 
-        for (int col = 0; col < Board.SizeOfMatrix; col++)
+        for (int col = 0; col < board.SizeOfMatrix; col++)
         {
             if (rowBefore[col] != null)
             {
@@ -25,7 +25,7 @@ public class MergeRulesTest
         board.MoveHorizontal(MoveDirection.Left);
 
         var expectedRow = ParseRow(expected);
-        for (int col = 0; col < Board.SizeOfMatrix; col++)
+        for (int col = 0; col < board.SizeOfMatrix; col++)
         {
             Assert.Equal(expectedRow[col], board.GetElement(0, col));
         }
@@ -34,10 +34,10 @@ public class MergeRulesTest
     [Fact(DisplayName = "Одна плитка не сливается дважды за ход: [1,1,2,.] -> [2,2,.,.]")]
     public void TileDoesNotMergeTwiceInOneMove()
     {
-        var board = new Board();
+        var board = new Board(4);
         var rowBefore = new List<int?>([1, 1, 2, null]);
 
-        for (int col = 0; col < Board.SizeOfMatrix; col++)
+        for (int col = 0; col < board.SizeOfMatrix; col++)
         {
             if (rowBefore[col] != null)
             {
@@ -47,7 +47,7 @@ public class MergeRulesTest
         board.MoveHorizontal(MoveDirection.Left);
 
         var expectedRow = new List<int?>([2, 2, null, null]);
-        for (int col = 0; col < Board.SizeOfMatrix; col++)
+        for (int col = 0; col < board.SizeOfMatrix; col++)
         {
             Assert.Equal(expectedRow[col], board.GetElement(0, col));
         }

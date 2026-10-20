@@ -5,18 +5,22 @@ namespace CashBackMerge.App.Configuration;
 public class CampaignConfig
 {
     public int MovesLimit { get; }
-
     public IReadOnlyList<SpawnRule> SpawnRules { get; }
     public IReadOnlyList<RewardRule> RewardRules { get; }
     public int MaxRewardCashback { get; }
-
     public decimal MaxRewardAllowedRate { get; }
+    public int BoardSize { get; }
 
-    public CampaignConfig(int movesLimit, IReadOnlyList<SpawnRule> spawnRules, IReadOnlyList<RewardRule> rewardRules, int maxRewardCashback, decimal maxRewardAllowedRate)
+    public CampaignConfig(int movesLimit, IReadOnlyList<SpawnRule> spawnRules, IReadOnlyList<RewardRule> rewardRules, int maxRewardCashback, decimal maxRewardAllowedRate, int boardSize)
     {
         if (movesLimit <= 0)
         {
             throw new ArgumentException("Moves limit must be above zero", nameof(movesLimit));
+        }
+
+        if (boardSize < 2)
+        {
+            throw new ArgumentException("Board size must be 2 or more", nameof(boardSize));
         }
 
         if (rewardRules == null || rewardRules.Count == 0)
@@ -53,6 +57,7 @@ public class CampaignConfig
         RewardRules = rewardRules;
         MaxRewardAllowedRate = maxRewardAllowedRate;
         MaxRewardCashback = maxRewardCashback;
+        BoardSize = boardSize;
 
     }
 

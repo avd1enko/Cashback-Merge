@@ -24,7 +24,7 @@ public class MoveEngineTest
         };
         var config = new CampaignConfig(
             10,
-            new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m);
+            new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m, 4);
 
         var elementSpawner = new ElementSpawner(new Random(1), config.SpawnRules);
         var session = new GameSession(board, config, elementSpawner);
@@ -34,9 +34,9 @@ public class MoveEngineTest
         Assert.Equal(0, session.MovesUsed);
 
         Assert.Equal(1, board.GetElement(0, 0));
-        for (int row = 0; row < Board.SizeOfMatrix; row++)
+        for (int row = 0; row < board.SizeOfMatrix; row++)
         {
-            for (int col = 0; col < Board.SizeOfMatrix; col++)
+            for (int col = 0; col < board.SizeOfMatrix; col++)
             {
                 if (row == 0 && col == 0)
                 {
@@ -63,13 +63,13 @@ public class MoveEngineTest
             new(32, 32)
         };
 
-        var config = new CampaignConfig(10, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m);
+        var config = new CampaignConfig(10, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m, 4);
         var elementSpawner = new ElementSpawner(new Random(1), config.SpawnRules);
         var session = new GameSession(board, config, elementSpawner);
         bool moveApplied = session.RegisterMove(MoveDirection.Left);
 
         Assert.True(moveApplied);
-        Assert.Equal(Board.SizeOfMatrix * Board.SizeOfMatrix - 2, board.GetAvailablePositions().Count);
+        Assert.Equal(board.SizeOfMatrix * board.SizeOfMatrix - 2, board.GetAvailablePositions().Count);
 
     }
 
@@ -88,7 +88,7 @@ public class MoveEngineTest
             new(32, 32)
         };
         var config = new CampaignConfig(
-            1, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m);
+            1, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m, 4);
         var elementSpawner = new ElementSpawner(new Random(1), config.SpawnRules);
         var session = new GameSession(board, config, elementSpawner);
         bool moveApplied = session.RegisterMove(MoveDirection.Left);
@@ -113,7 +113,7 @@ public class MoveEngineTest
             new(32, 32)
         };
         var config = new CampaignConfig(
-            3, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m);
+            3, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m, 4);
         var elementSpawner = new ElementSpawner(new Random(1), config.SpawnRules);
         var session = new GameSession(board, config, elementSpawner);
 
@@ -138,7 +138,7 @@ public class MoveEngineTest
             new(32, 32)
         };
         var config = new CampaignConfig(
-            3, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m);
+            3, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m, 4);
 
         var board = new Board();
         board.SetElement(0, 0, 1);

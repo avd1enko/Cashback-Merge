@@ -29,7 +29,8 @@ var config = new CampaignConfig(
     rules.SpawnRules,
     rules.RewardRules,
     rules.MaxRewardCashback,
-    rules.MaxRewardAllowedRate
+    rules.MaxRewardAllowedRate,
+    rules.BoardSize
     );
 
 CampaignConfig? compareConfig = null;
@@ -41,7 +42,8 @@ if (compareConfigPath is not null)
         compareRules.SpawnRules,
         compareRules.RewardRules,
         compareRules.MaxRewardCashback,
-        compareRules.MaxRewardAllowedRate);
+        compareRules.MaxRewardAllowedRate,
+        compareRules.BoardSize);
 }
 
 var strategy = CreateStrategy(strategyName, seed);
@@ -167,7 +169,8 @@ static void RunPlayMode(string playConfigPath, int playSeed)
         playRules.SpawnRules,
         playRules.RewardRules,
         playRules.MaxRewardCashback,
-        playRules.MaxRewardAllowedRate);
+        playRules.MaxRewardAllowedRate,
+        playRules.BoardSize);
 
     var runner = new GameRunner(playSeed);
     var session = runner.StartGame(playConfig);

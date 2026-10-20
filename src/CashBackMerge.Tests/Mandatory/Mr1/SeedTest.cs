@@ -23,14 +23,14 @@ public class SeedTest
             new(16, 16),
             new(32, 32)
         };
-        var config = new CampaignConfig(20, spawnRules, rewardRules, 32, 0.20m);
+        var config = new CampaignConfig(20, spawnRules, rewardRules, 32, 0.20m, 4);
 
         var firstGame = new GameRunner(8).StartGame(config);
         var secondGame = new GameRunner(8).StartGame(config);
 
-        for (int row = 0; row < Board.SizeOfMatrix; row++)
+        for (int row = 0; row < firstGame.Board.SizeOfMatrix; row++)
         {
-            for (int col = 0; col < Board.SizeOfMatrix; col++)
+            for (int col = 0; col < firstGame.Board.SizeOfMatrix; col++)
             {
                 Assert.Equal(
                     firstGame.Board.GetElement(row, col),
@@ -52,7 +52,7 @@ public class SeedTest
             new(16, 16),
             new(32, 32)
         };
-        var config = new CampaignConfig(20, spawnRules, rewardRules, 32, 0.20m);
+        var config = new CampaignConfig(20, spawnRules, rewardRules, 32, 0.20m, 4);
         int seed = 44;
         int players = 1000;
 

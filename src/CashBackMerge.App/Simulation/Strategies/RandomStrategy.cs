@@ -12,7 +12,7 @@ public class RandomStrategy : IMoveStrategy
         _random = random;
         Name = "Random";
     }
-    
+
     public MoveDirection GetMove(IReadOnlyBoard board)
     {
         var directions = Enum.GetValues<MoveDirection>();

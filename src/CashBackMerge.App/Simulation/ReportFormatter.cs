@@ -14,12 +14,12 @@ public class ReportFormatter
     {
         var builder = new StringBuilder();
         builder.AppendLine("# Batch simulation report");
-        
+
         builder.AppendLine("## Config");
         builder.AppendLine($"Moves limit:{_simulationReport.Config.MovesLimit}");
         builder.AppendLine($"Max allowed reward rate:{_simulationReport.Config.MaxRewardAllowedRate}");
         builder.AppendLine($"Max cashback:{_simulationReport.Config.MaxRewardCashback}");
-        
+
         builder.AppendLine("## Simulation");
         builder.AppendLine($"Seed = {_simulationReport.Seed}");
         builder.AppendLine($"Players amount = {_simulationReport.PlayersAmount}");
@@ -28,7 +28,7 @@ public class ReportFormatter
         builder.AppendLine($"Max score = {_simulationReport.MaxScore}");
         builder.AppendLine($"Max reward rate = {_simulationReport.MaxRewardRate}");
         builder.AppendLine($"Status = {(_simulationReport.IsAllowed ? "OK" : "FAILED")}");
-        
+
         builder.AppendLine("## Spawn rules");
         foreach (var rule in _simulationReport.Config.SpawnRules)
         {
@@ -37,9 +37,9 @@ public class ReportFormatter
         builder.AppendLine("## Reward rules");
         foreach (var rule in _simulationReport.Config.RewardRules)
         {
-            builder.AppendLine($"Cashback = {rule.Cashback}, RewardValue = {rule.MaxValue}");
+            builder.AppendLine($"Cashback = {rule.Cashback}, MaxValue = {rule.MaxValue}");
         }
-        
+
         builder.AppendLine("## Distribution of max element");
         foreach (var rule in _simulationReport.MaxElementDistribution)
         {

@@ -1,4 +1,5 @@
 using CashBackMerge.App.Configuration;
+using CashBackMerge.App.Configuration.DTO;
 
 namespace CashBackMerge.Tests.Mandatory.Mr1;
 
@@ -9,7 +10,16 @@ public class ConfigValidationTest
     public void ValidConfigIsAccepted()
     {
         var spawnRules = new List<SpawnRule> { new(1, 0.85m), new(2, 0.15m) };
-        var config = new CampaignConfig(20, spawnRules);
+        var rewardRules = new List<RewardRule>
+        {
+            new(1, 1),
+            new(2, 2),
+            new(4, 4),
+            new(8, 8),
+            new(16, 16),
+            new(32, 32)
+        };
+        var config = new CampaignConfig(20, spawnRules, rewardRules, 32, 0.20m);
 
         Assert.Equal(20, config.MovesLimit);
         Assert.Equal(2, config.SpawnRules.Count);
@@ -19,8 +29,16 @@ public class ConfigValidationTest
     public void ProbabilitiesNotSummingToOneAreRejected()
     {
         var spawnRules = new List<SpawnRule> { new(1, 0.85m), new(2, 0.85m) };
-
-        Assert.Throws<ArgumentException>(() => new CampaignConfig(20, spawnRules));
+        var rewardRules = new List<RewardRule>
+        {
+            new(1, 1),
+            new(2, 2),
+            new(4, 4),
+            new(8, 8),
+            new(16, 16),
+            new(32, 32)
+        };
+        Assert.Throws<ArgumentException>(() => new CampaignConfig(20, spawnRules, rewardRules, 32, 0.20m));
     }
 
     [Theory(DisplayName = "movesLimit <= 0 — конфиг отклоняется")]
@@ -29,15 +47,31 @@ public class ConfigValidationTest
     public void NonPositiveMovesLimitIsRejected(int movesLimit)
     {
         var spawnRules = new List<SpawnRule> { new(1, 0.85m), new(2, 0.15m) };
-
-        Assert.Throws<ArgumentException>(() => new CampaignConfig(movesLimit, spawnRules));
+        var rewardRules = new List<RewardRule>
+        {
+            new(1, 1),
+            new(2, 2),
+            new(4, 4),
+            new(8, 8),
+            new(16, 16),
+            new(32, 32)
+        };
+        Assert.Throws<ArgumentException>(() => new CampaignConfig(movesLimit, spawnRules, rewardRules, 32, 0.20m));
     }
 
     [Fact(DisplayName = "Пустой список spawn-правил — конфиг отклоняется")]
     public void EmptySpawnRulesAreRejected()
     {
         var spawnRules = new List<SpawnRule> { };
-
-        Assert.Throws<ArgumentException>(() => new CampaignConfig(20, spawnRules));
+        var rewardRules = new List<RewardRule>
+        {
+            new(1, 1),
+            new(2, 2),
+            new(4, 4),
+            new(8, 8),
+            new(16, 16),
+            new(32, 32)
+        };
+        Assert.Throws<ArgumentException>(() => new CampaignConfig(20, spawnRules, rewardRules, 32, 0.20m));
     }
 }

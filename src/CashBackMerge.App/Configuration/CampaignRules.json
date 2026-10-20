@@ -12,27 +12,27 @@
   ],
   "rewardRules": [
     {
-      "maxTile": "1",
+      "MaxValue": "1",
       "cashback": "1"
     },
     {
-      "maxTile": "2",
+      "MaxValue": "2",
       "cashback": "2"
     },
     {
-      "maxTile": "4",
+      "MaxValue": "4",
       "cashback": "4"
     },
     {
-      "maxTile": "8",
+      "MaxValue": "8",
       "cashback": "8"
     },
     {
-      "maxTile": "16",
+      "MaxValue": "16",
       "cashback": "16"
     },
     {
-      "maxTile": "32",
+      "MaxValue": "32",
       "cashback": "32"
     }
   ],

@@ -12,10 +12,10 @@ public class SimulationStats
     {
         ArgumentNullException.ThrowIfNull(config);
         ArgumentNullException.ThrowIfNull(results);
-        
+
         if (results.Count <= 0)
         {
-            throw new ArgumentException("Results cannot be empty",nameof(results));
+            throw new ArgumentException("Results cannot be empty", nameof(results));
         }
 
         _config = config;
@@ -39,7 +39,7 @@ public class SimulationStats
                 maxScore = result.Score;
             }
         }
-        return (maxScore, averageScore/_results.Count);
+        return (maxScore, averageScore / _results.Count);
     }
 
     private Dictionary<int, int> CalculateMaxElementDistribution()
@@ -61,7 +61,7 @@ public class SimulationStats
         var maxRewardRate = CalculateMaxRewardRate();
         bool isAllowed = maxRewardRate <= _config.MaxRewardAllowedRate;
         int playersAmount = _results.Count;
-        
+
         return new SimulationRecord(
             _config,
             seed,
@@ -74,7 +74,7 @@ public class SimulationStats
             maxRewardRate,
             isAllowed);
     }
-    
+
     private record SimulationRecord(
         CampaignConfig Config,
         int Seed,

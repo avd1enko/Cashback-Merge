@@ -15,7 +15,7 @@ public class GameSession
     public int Score { get; private set; }
     public int? MaxElement { get; private set; }
     public int Reward { get; private set; }
-    public bool IsFinished => MovesUsed >= MovesLimit;
+    public bool IsFinished => MovesUsed >= MovesLimit || !_board.HasAvailableMoves();
     private readonly ElementSpawner _elementSpawner;
 
 

@@ -1,4 +1,5 @@
 using CashBackMerge.App.Configuration;
+using CashBackMerge.App.Configuration.DTO;
 using CashBackMerge.App.Domain;
 using CashBackMerge.App.GameLogic;
 
@@ -12,11 +13,20 @@ public class MoveEngineTest
     {
         var board = new Board();
         board.SetElement(0, 0, 1);
+        var rewardRules = new List<RewardRule>
+        {
+            new(1, 1),
+            new(2, 2),
+            new(4, 4),
+            new(8, 8),
+            new(16, 16),
+            new(32, 32)
+        };
         var config = new CampaignConfig(
             10,
-            new List<SpawnRule> { new SpawnRule(1, 1m) });
+            new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m);
 
-        var elementSpawner = new ElementSpawner(new Random(1));
+        var elementSpawner = new ElementSpawner(new Random(1), config.SpawnRules);
         var session = new GameSession(board, config, elementSpawner);
 
         bool moveApplied = session.RegisterMove(MoveDirection.Left);
@@ -43,11 +53,18 @@ public class MoveEngineTest
     {
         var board = new Board();
         board.SetElement(0, 1, 1);
+        var rewardRules = new List<RewardRule>
+        {
+            new(1, 1),
+            new(2, 2),
+            new(4, 4),
+            new(8, 8),
+            new(16, 16),
+            new(32, 32)
+        };
 
-        var config = new CampaignConfig(
-            10,
-            new List<SpawnRule> { new SpawnRule(1, 1m) });
-        var elementSpawner = new ElementSpawner(new Random(1));
+        var config = new CampaignConfig(10, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m);
+        var elementSpawner = new ElementSpawner(new Random(1), config.SpawnRules);
         var session = new GameSession(board, config, elementSpawner);
         bool moveApplied = session.RegisterMove(MoveDirection.Left);
 
@@ -61,11 +78,18 @@ public class MoveEngineTest
     {
         var board = new Board();
         board.SetElement(0, 1, 1);
-
+        var rewardRules = new List<RewardRule>
+        {
+            new(1, 1),
+            new(2, 2),
+            new(4, 4),
+            new(8, 8),
+            new(16, 16),
+            new(32, 32)
+        };
         var config = new CampaignConfig(
-            1,
-            new List<SpawnRule> { new SpawnRule(1, 1m) });
-        var elementSpawner = new ElementSpawner(new Random(1));
+            1, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m);
+        var elementSpawner = new ElementSpawner(new Random(1), config.SpawnRules);
         var session = new GameSession(board, config, elementSpawner);
         bool moveApplied = session.RegisterMove(MoveDirection.Left);
         Assert.True(moveApplied);
@@ -79,13 +103,18 @@ public class MoveEngineTest
         var board = new Board();
         board.SetElement(0, 0, 16);
         board.SetElement(0, 1, 16);
+        var rewardRules = new List<RewardRule>
+        {
+            new(1, 1),
+            new(2, 2),
+            new(4, 4),
+            new(8, 8),
+            new(16, 16),
+            new(32, 32)
+        };
         var config = new CampaignConfig(
-            3,
-            new List<SpawnRule>
-            {
-                new SpawnRule(1, 1m)
-            });
-        var elementSpawner = new ElementSpawner(new Random(1));
+            3, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m);
+        var elementSpawner = new ElementSpawner(new Random(1), config.SpawnRules);
         var session = new GameSession(board, config, elementSpawner);
 
         bool moveApplied = session.RegisterMove(MoveDirection.Left);
@@ -99,12 +128,17 @@ public class MoveEngineTest
     [Fact(DisplayName = "Score считается по правилам и растёт только при слияниях")]
     public void ScoreIsCalculatedOnMerges()
     {
+        var rewardRules = new List<RewardRule>
+        {
+            new(1, 1),
+            new(2, 2),
+            new(4, 4),
+            new(8, 8),
+            new(16, 16),
+            new(32, 32)
+        };
         var config = new CampaignConfig(
-            3,
-            new List<SpawnRule>
-            {
-                new SpawnRule(1, 1m)
-            });
+            3, new List<SpawnRule> { new SpawnRule(1, 1m) }, rewardRules, 32, 0.20m);
 
         var board = new Board();
         board.SetElement(0, 0, 1);
@@ -113,7 +147,7 @@ public class MoveEngineTest
         var mergeSession = new GameSession(
             board,
             config,
-            new ElementSpawner(new Random(1)));
+            new ElementSpawner(new Random(1), config.SpawnRules));
 
         mergeSession.RegisterMove(MoveDirection.Left);
 
@@ -126,7 +160,7 @@ public class MoveEngineTest
         var shiftSession = new GameSession(
             boardIn,
             config,
-            new ElementSpawner(new Random(1)));
+            new ElementSpawner(new Random(1), config.SpawnRules));
 
         shiftSession.RegisterMove(MoveDirection.Left);
         Assert.Equal(0, shiftSession.Score);

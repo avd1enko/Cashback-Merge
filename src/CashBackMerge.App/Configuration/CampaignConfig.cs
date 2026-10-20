@@ -12,18 +12,18 @@ public class CampaignConfig
 
     public decimal MaxRewardAllowedRate { get; }
 
-    public CampaignConfig(int movesLimit, IReadOnlyList<SpawnRule> spawnRules,  IReadOnlyList<RewardRule> rewardRules, int maxRewardCashback, decimal maxRewardAllowedRate)
+    public CampaignConfig(int movesLimit, IReadOnlyList<SpawnRule> spawnRules, IReadOnlyList<RewardRule> rewardRules, int maxRewardCashback, decimal maxRewardAllowedRate)
     {
         if (movesLimit <= 0)
         {
             throw new ArgumentException("Moves limit must be above zero", nameof(movesLimit));
         }
-        
+
         if (rewardRules == null || rewardRules.Count == 0)
         {
             throw new ArgumentException("Reward rules must not be empty", nameof(rewardRules));
         }
-        
+
         if (spawnRules == null || spawnRules.Count == 0)
         {
             throw new ArgumentException("Spawn rules must not be empty", nameof(spawnRules));

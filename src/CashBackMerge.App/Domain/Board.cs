@@ -201,4 +201,28 @@ public class Board : IReadOnlyBoard
         }
         return changed;
     }
+
+    public bool HasAvailableMoves()
+    {
+        if (GetAvailablePositions().Count > 0)
+        {
+            return true;
+        }
+
+        for (int row = 0; row < _matrix.GetLength(0); row++)
+        {
+            for (int col = 0; col < _matrix.GetLength(1); col++)
+            {
+                if (col + 1 < _matrix.GetLength(1) && _matrix[row, col] == _matrix[row, col + 1])
+                {
+                    return true;
+                }
+                if (row + 1 < _matrix.GetLength(0) && _matrix[row, col] == _matrix[row + 1, col])
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }

@@ -1,8 +1,9 @@
 # Запуск
 
+### Консольная игра на поле 4х4
 Из директории `/homework-2-cashback-merge`:
 ```bash
-dotnet run --project src/CashBackMerge.App -- simulate --config src/CashBackMerge.App/Configuration/CampaignRules.json --players 1000 --strategy random --seed 42 --output report.md 
+dotnet run --project src/CashBackMerge.App -- play --config src/CashBackMerge.App/Configuration/CampaignRules.json --seed 38
 ```
 Из корня проекта:
 ```bash
@@ -90,14 +91,53 @@ Greedy = OK
 
 Полные отчёты: [Random](report-random.md), [Greedy](report-greedy.md)
 
+### Случайная стратегия
+
+```bash
+dotnet run --project src/CashBackMerge.App -- simulate --config src/CashBackMerge.App/Configuration/CampaignRules.json --players 1000 --strategy random --seed 42 --output report-random.md
+```
+### Greedy-стратегия
+
+```bash
+dotnet run --project src/CashBackMerge.App -- simulate --config src/CashBackMerge.App/Configuration/CampaignRules.json --players 1000 --strategy greedy --seed 42 --output report-greedy.md
+```
+
 ## Бонус: сравнение кампаний
 [Отчет и выводы](comparisonReport.md)
 
+### Запуск
+```bash
+dotnet run --project src/CashBackMerge.App -- simulate --config src/CashBackMerge.App/Configuration/CampaignRules.json --compareConfig src/CashBackMerge.App/Configuration/campaign2.json --players 10000 --strategy random --seed 42 --output comparison.md
+```
+
 ## Бонус: настраиваемый размер поля
 - размер  поля задаётся параметром `boardSize` в конфиге
-- поддерживаются размеры от 2×2
+- поддерживаются размеры от 2х2
 - ходы, клонирование, стратегии и вывод поля учитывают заданный размер
 - работа квадратного поля с разными размерами проверена вручную и создан отдельный конфиг
+### Запуск консольной игры 5х5
+```bash
+dotnet run --project src/CashBackMerge.App -- play --config src/CashBackMerge.App/CampaignRulesSize5 --seed 11
+```
+
+### Воспроизведение партии
+
+После завершения консольной игры replay запускается сам, программа создаёт новую игру с теми же конфигом и seed и
+повторяет сохранённые ходы и выводит промежуточные поля, итоговый score и reward
+
+Данные не сохраняются после завершения работы программы
+### Генеративные тесты
+
+Тесты на:
+- сохранение суммы значений плиток при ходах во всех четырёх направлениях
+- отсутствие повторного слияния одной плитки за ход влево
+- одинаковые результаты симуляций при одинаковых конфиге, стратегии и seed
+
+Запустить генеративные тесты:
+```bash
+dotnet test --filter "FullyQualifiedName~GenBoardTest"
+```
+
 
 # Игра Cashback Merge
 

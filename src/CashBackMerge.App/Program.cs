@@ -83,7 +83,7 @@ static IMoveStrategy CreateStrategy(string strategyName, int seed)
     {
         case "random":
             return new RandomStrategy(new Random(seed));
-        
+
         case "greedy":
             return new GreedyStrategy();
 
@@ -138,7 +138,7 @@ static (string ConfigPath, string? CompareConfigPath, int Players, string Strate
             case "--output":
                 outputPath = value;
                 break;
-            
+
             case "--compareConfig":
                 compareConfigPath = value;
                 break;
@@ -161,7 +161,7 @@ static void RunPlayMode(string playConfigPath, int playSeed)
 {
 
     var moves = new List<MoveDirection>();
-    
+
     var playLoader = new RulesLoader();
     var playRules = playLoader.Load(playConfigPath);
     var playConfig = new CampaignConfig(

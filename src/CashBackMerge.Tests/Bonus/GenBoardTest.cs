@@ -81,7 +81,7 @@ public class GenBoardTest
         }
         return sum;
     }
-    
+
     [Theory]
     [InlineData(4)]
     [InlineData(5)]
@@ -108,7 +108,7 @@ public class GenBoardTest
             Assert.Equal(value * 2, board.GetElement(row, 1));
         }
     }
-    
+
     [Theory]
     [InlineData(4)]
     [InlineData(5)]
@@ -137,7 +137,7 @@ public class GenBoardTest
             var firstStrategy = new RandomStrategy(new Random(seed));
             var firstSimulation = new BatchSimulation(firstStrategy, config, seed);
             var firstResults = firstSimulation.RunSimulation(50);
-            
+
             var secondStrategy = new RandomStrategy(new Random(seed));
             var secondSimulation = new BatchSimulation(secondStrategy, config, seed);
             var secondResults = secondSimulation.RunSimulation(50);

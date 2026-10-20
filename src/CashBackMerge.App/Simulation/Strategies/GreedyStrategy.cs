@@ -13,7 +13,7 @@ public class GreedyStrategy : IMoveStrategy
         foreach (var direction in Enum.GetValues<MoveDirection>())
         {
             var copy = board.Clone();
-            
+
             bool changed;
             int score;
 

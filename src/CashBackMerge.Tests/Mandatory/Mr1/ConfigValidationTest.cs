@@ -28,7 +28,7 @@ public class ConfigValidationTest
     [Fact(DisplayName = "Сумма вероятностей spawn-правил не равна 1 — конфиг отклоняется")]
     public void ProbabilitiesNotSummingToOneAreRejected()
     {
-        var spawnRules = new List<SpawnRule> { new(1, 0.85m), new(2, 0.85m)};
+        var spawnRules = new List<SpawnRule> { new(1, 0.85m), new(2, 0.85m) };
         var rewardRules = new List<RewardRule>
         {
             new(1, 1),

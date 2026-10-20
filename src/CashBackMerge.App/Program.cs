@@ -2,7 +2,7 @@ using CashBackMerge.App.Configuration;
 using CashBackMerge.App.Simulation;
 using CashBackMerge.App.Simulation.Strategies;
 
-var (configPath, players, strategyName, seed, outputPath) = ParseArguments(args);
+var (configPath, compareConfigPath, players, strategyName, seed, outputPath) = ParseArguments(args);
 
 var loader = new RulesLoader();
 var rules = loader.Load(configPath);
@@ -15,7 +15,17 @@ var config = new CampaignConfig(
     rules.MaxRewardAllowedRate
     );
 
-
+CampaignConfig? compareConfig = null;
+if (compareConfigPath is not null)
+{
+    var compareRules = loader.Load(compareConfigPath);
+    compareConfig = new CampaignConfig(
+        compareRules.MovesLimit,
+        compareRules.SpawnRules,
+        compareRules.RewardRules,
+        compareRules.MaxRewardCashback,
+        compareRules.MaxRewardAllowedRate);
+}
 
 var strategy = CreateStrategy(strategyName, seed);
 
@@ -25,8 +35,26 @@ var simulationResults = batchSimulation.RunSimulation(players);
 var simulationStats = new SimulationStats(config, simulationResults);
 var simulationReport = simulationStats.CreateSimulationReport(seed, strategy.Name);
 
+
+ISimulationReport? compareSimulationReport = null;
+if (compareConfig is not null)
+{
+    var compareStrategy = CreateStrategy(strategyName, seed);
+    var compareBatchSimulation = new BatchSimulation(compareStrategy, compareConfig, seed);
+    var compareResults = compareBatchSimulation.RunSimulation(players);
+    var compareStats = new SimulationStats(compareConfig, compareResults);
+    compareSimulationReport = compareStats.CreateSimulationReport(seed, compareStrategy.Name);
+}
+
 var formatter = new ReportFormatter(simulationReport);
 var report = formatter.FormatReport();
+if (compareSimulationReport is not null)
+{
+    var compareFormatter = new ReportFormatter(compareSimulationReport);
+    var compareReport = compareFormatter.FormatReport();
+    report += "\n---\n" + compareReport;
+}
+
 File.WriteAllText(outputPath, report);
 
 
@@ -36,13 +64,16 @@ static IMoveStrategy CreateStrategy(string strategyName, int seed)
     {
         case "random":
             return new RandomStrategy(new Random(seed));
+        
+        case "greedy":
+            return new GreedyStrategy();
 
         default:
             throw new ArgumentException($"Unknown strategy: {strategyName}");
     }
 }
 
-static (string ConfigPath, int Players, string StrategyName, int Seed, string OutputPath) ParseArguments(string[] args)
+static (string ConfigPath, string? CompareConfigPath, int Players, string StrategyName, int Seed, string OutputPath) ParseArguments(string[] args)
 {
     if (args.Length == 0 || args[0] != "simulate")
     {
@@ -50,6 +81,7 @@ static (string ConfigPath, int Players, string StrategyName, int Seed, string Ou
     }
 
     string? configPath = null;
+    string? compareConfigPath = null;
     int? players = null;
     string? strategyName = null;
     int? seed = null;
@@ -87,6 +119,10 @@ static (string ConfigPath, int Players, string StrategyName, int Seed, string Ou
             case "--output":
                 outputPath = value;
                 break;
+            
+            case "--compareConfig":
+                compareConfigPath = value;
+                break;
 
             default:
                 throw new ArgumentException("Unknown argument: " + args[i]);
@@ -94,6 +130,7 @@ static (string ConfigPath, int Players, string StrategyName, int Seed, string Ou
     }
     return (
         configPath ?? throw new ArgumentException("--config is required"),
+        compareConfigPath,
         players ?? throw new ArgumentException("--players is required"),
         strategyName ?? throw new ArgumentException("--strategy is required"),
         seed ?? throw new ArgumentException("--seed is required"),

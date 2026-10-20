@@ -225,4 +225,18 @@ public class Board : IReadOnlyBoard
         }
         return false;
     }
+
+
+    public Board Clone()
+    {
+        var copy = new Board();
+        for (int row = 0; row < SizeOfMatrix; row++)
+        {
+            for (int col = 0; col < SizeOfMatrix; col++)
+            {
+                copy._matrix[row, col] = _matrix[row, col];
+            }
+        }
+        return copy;
+    }
 }
